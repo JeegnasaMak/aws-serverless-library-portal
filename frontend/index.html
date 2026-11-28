@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Library | Digital E-Book Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>Local Library</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#books">Browse Books</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <!-- =====================================================
+         HERO SECTION
+         ===================================================== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">📖 Digital E-Book Library</div>
+
+            <h1>Discover Your Next <span>Great Read</span></h1>
+
+            <p>
+                Explore a curated collection of literature, academic resources,
+                programming books, and technical knowledge — all in one place.
+            </p>
+
+            <!-- Search -->
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search by title, author or category..." autocomplete="off">
+                <button onclick="searchBooks()">🔍 Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         BOOK COLLECTION
+         ===================================================== -->
+    <section class="books-section" id="books">
+
+        <!-- Section heading -->
+        <div class="section-header">
+            <div class="section-label">OUR COLLECTION</div>
+            <h2>Explore Books</h2>
+            <p>Browse our collection of digital books and discover something new to read.</p>
+        </div>
+
+        <!-- =================================================
+             CATEGORY FILTERS
+             ================================================= -->
+        <div class="category-container">
+            <button class="category-btn active" onclick="filterCategory('All')">All</button>
+            <button class="category-btn" onclick="filterCategory('Programming')">Programming</button>
+            <button class="category-btn" onclick="filterCategory('Computer Science')">Computer Science</button>
+            <button class="category-btn" onclick="filterCategory('Data')">Data</button>
+            <button class="category-btn" onclick="filterCategory('Deep Learning')">Deep Learning</button>
+            <button class="category-btn" onclick="filterCategory('Poetry')">Poetry</button>
+            <button class="category-btn" onclick="filterCategory('Indian')">Indian Literature</button>
+        </div>
+
+        <!-- =================================================
+             BOOK GRID
+             JavaScript will load books here.
+             ================================================= -->
+        <div id="bookGrid">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p>Loading books...</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- =====================================================
+         ABOUT SECTION
+         ===================================================== -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <div class="section-label">ABOUT THE PROJECT</div>
+            <h2>A Simple Digital Library</h2>
+            <p>
+                Local Library is a cloud-based digital e-book portal designed to
+                provide students with easy access to educational and literary resources.
+            </p>
+            <p>
+                The project uses Amazon S3 for secure book and cover storage,
+                Amazon DynamoDB for book metadata, AWS Lambda for backend processing,
+                and Amazon API Gateway for API access.
+            </p>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <p><strong>📚 Local Library</strong></p>
+        <p>Cloud-Based Digital E-Book Library</p>
+        <p>© 2026 Local Library Project</p>
+        <p>Powered by Khyati Keswani,Jeegnasa Makwana,Leena Chavan</p>
+    </footer>
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

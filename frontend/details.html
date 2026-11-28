@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details | Local Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">📚</span>
+            <span>Local Library</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#books">Browse Books</a>
+            <a href="index.html#about">About</a>
+        </div>
+
+    </nav>
+
+    <!-- BOOK DETAILS -->
+    <main class="details-page">
+
+        <button class="back-btn" onclick="goBack()">
+            ← Back to Library
+        </button>
+
+        <div id="bookDetails" class="book-details-container">
+
+            <div id="loadingMessage" class="loading">
+                Loading book details...
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p><strong>Local Library</strong></p>
+        <p>A Digital E-Book Library for Students</p>
+        <p>© 2026 Local Library Project</p>
+
+    </footer>
+
+    <script>
+
+        /* ===================================================
+           AWS API GATEWAY URL
+        =================================================== */
+
+        const API_BASE =
+            "YOUR_API_URL";
+
+
+        /* ===================================================
+           GET SELECTED BOOK
+        =================================================== */
+
+        const storedBook =
+            localStorage.getItem("selectedBook");
+
+        const bookDetails =
+            document.getElementById("bookDetails");
+
+
+        if (!storedBook) {
+
+            bookDetails.innerHTML = `
+                <div class="no-results">
+                    <h3>Book Not Found</h3>
+                    <p>Please return to the library and select a book.</p>
+                    <br>
+                    <button class="read-btn"
+                        onclick="window.location.href='index.html'">
+                        ← Back to Library
+                    </button>
+                </div>
+            `;
+
+        } else {
+
+            try {
+
+                const book = JSON.parse(storedBook);
+
+                displayBook(book);
+
+            } catch (error) {
+
+                console.error("Error reading book data:", error);
+
+                bookDetails.innerHTML = `
+                    <div class="no-results">
+                        <h3>Unable to Load Book</h3>
+                        <p>The selected book information could not be loaded.</p>
+                        <br>
+                        <button class="read-btn"
+                            onclick="window.location.href='index.html'">
+                            ← Back to Library
+                        </button>
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        /* ===================================================
+           DISPLAY BOOK
+        =================================================== */
+
+        function displayBook(book) {
+
+            const coverUrl = book.coverUrl || "";
+
+            bookDetails.innerHTML = `
+
+                <div class="details-cover">
+
+                    ${
+                        coverUrl
+                        ? `
+                            <img
+                                src="${escapeHTML(coverUrl)}"
+                                alt="${escapeHTML(book.title || "Book Cover")}"
+                                onerror="showCoverError(this)"
+                            >
+                        `
+                        : `
+                            <div class="cover-placeholder">
+                                📚
+                            </div>
+                        `
+                    }
+
+                </div>
+
+                <div class="details-content">
+
+                    <span class="book-genre">
+                        ${escapeHTML(book.genre || "General")}
+                    </span>
+
+                    <h1>
+                        ${escapeHTML(book.title || "Untitled Book")}
+                    </h1>
+
+                    <p class="details-author">
+                        By ${escapeHTML(book.author || "Unknown Author")}
+                    </p>
+
+                    <p class="details-description">
+                        ${escapeHTML(
+                            book.description ||
+                            "No description is available for this book."
+                        )}
+                    </p>
+
+                    <div style="
+                        margin-bottom: 28px;
+                        padding: 18px;
+                        background: #f8fafc;
+                        border: 1px solid #e5e7eb;
+                        border-radius: 12px;
+                    ">
+
+                        <p style="margin-bottom: 7px; color: #4b5563;">
+                            <strong>Book ID:</strong>
+                            ${escapeHTML(book.bookId || "N/A")}
+                        </p>
+
+                        <p style="color: #4b5563;">
+                            <strong>Category:</strong>
+                            ${escapeHTML(book.genre || "General")}
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="read-btn"
+                        onclick="readBook('${escapeHTML(book.bookId)}')"
+                    >
+                        📖 Read E-Book
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* ===================================================
+           READ BOOK
+        =================================================== */
+
+        async function readBook(bookId) {
+
+            if (!bookId) {
+
+                alert("Book information is missing.");
+                return;
+
+            }
+
+            const button =
+                document.querySelector(".details-content .read-btn");
+
+            /*
+             * Open a blank tab immediately.
+             * This prevents the browser from blocking
+             * the PDF tab after an asynchronous fetch.
+             */
+
+            const pdfWindow = window.open("about:blank", "_blank");
+
+            if (button) {
+
+                button.disabled = true;
+                button.innerHTML = "Opening Book...";
+
+            }
+
+            try {
+
+                console.log("Requesting PDF for:", bookId);
+
+                const response = await fetch(
+                    `${API_BASE}?action=read&bookId=${encodeURIComponent(bookId)}`
+                );
+
+                console.log("Read API HTTP Status:", response.status);
+
+                if (!response.ok) {
+
+                    throw new Error(`HTTP Error: ${response.status}`);
+
+                }
+
+                const data = await response.json();
+
+                console.log("Read API response:", data);
+
+                if (!data.success) {
+
+                    throw new Error(
+                        data.message || "Unable to generate book URL."
+                    );
+
+                }
+
+                /*
+                 * Lambda returns a pre-signed S3 URL.
+                 */
+
+                const pdfUrl =
+                    data.readUrl || data.url || data.pdfUrl || data.fileUrl;
+
+                if (!pdfUrl) {
+
+                    throw new Error("PDF URL was not returned by AWS.");
+
+                }
+
+                console.log("Opening PDF...");
+
+                if (pdfWindow && !pdfWindow.closed) {
+
+                    pdfWindow.location.href = pdfUrl;
+
+                } else {
+
+                    /*
+                     * Fallback if the browser blocked the new tab.
+                     */
+
+                    window.location.href = pdfUrl;
+
+                }
+
+            } catch (error) {
+
+                console.error("Error opening book:", error);
+
+                if (pdfWindow && !pdfWindow.closed) {
+                    pdfWindow.close();
+                }
+
+                alert(
+                    "Unable to open the e-book. " +
+                    "Please check your connection and try again."
+                );
+
+            } finally {
+
+                if (button) {
+
+                    button.disabled = false;
+                    button.innerHTML = "📖 Read E-Book";
+
+                }
+
+            }
+
+        }
+
+
+        /* ===================================================
+           BACK TO LIBRARY
+        =================================================== */
+
+        function goBack() {
+
+            window.location.href = "index.html";
+
+        }
+
+
+        /* ===================================================
+           COVER ERROR
+        =================================================== */
+
+        function showCoverError(image) {
+
+            image.style.display = "none";
+
+            const parent = image.parentElement;
+
+            if (parent) {
+
+                parent.innerHTML = `
+                    <div class="cover-error">📚</div>
+                `;
+
+            }
+
+        }
+
+
+        /* ===================================================
+           ESCAPE HTML
+        =================================================== */
+
+        function escapeHTML(value) {
+
+            return String(value)
+
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
