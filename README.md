@@ -190,4 +190,4 @@ Academic Cloud Computing project.
 ---
 
 **Built with ❤️ using HTML, CSS, JavaScript and AWS.**
-## By - Jeegnasa Makwana
+By - Jeegnasa Makwana
