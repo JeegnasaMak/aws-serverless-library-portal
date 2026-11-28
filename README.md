@@ -25,38 +25,7 @@ The project uses **Amazon Web Services (AWS)** to manage book metadata, store PD
 | Cloud Platform | Amazon Web Services |
 
 ## 🏗️ System Architecture
-
-```text
-                  USER
-                    |
-                    v
-          FRONTEND (HTML, CSS, JS)
-                    |
-              HTTPS Request
-                    |
-                    v
-             AMAZON API GATEWAY
-                    |
-             Invokes Lambda
-                    |
-                    v
-              AWS LAMBDA
-             (Python Backend)
-                    |
-             +------+------+
-             |             |
-             v             v
-        DYNAMODB        AMAZON S3
-      Book Metadata   PDFs and Covers
-             |             |
-             +------+------+
-                    |
-                    v
-           PRE-SIGNED S3 URL
-                    |
-                    v
-             BROWSER OPENS PDF
-```
+AWS E-Book Portal Architecture.png
 
 ## ⚙️ How the Project Works
 
