@@ -25,7 +25,8 @@ The project uses **Amazon Web Services (AWS)** to manage book metadata, store PD
 | Cloud Platform | Amazon Web Services |
 
 ## 🏗️ System Architecture
-AWS E-Book Portal Architecture.png
+
+![System Architecture](AWS%20E-Book%20Portal%20Architecture.png)
 
 ## ⚙️ How the Project Works
 
