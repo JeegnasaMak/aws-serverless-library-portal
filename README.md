@@ -205,33 +205,11 @@ To deploy your own backend, configure the following AWS resources in your AWS ac
 
 AWS resource names, permissions and region may be adjusted for your own deployment.
 
-## 📸 Screenshots
-
-Add your project screenshots to the `screenshots/` folder and display them here.
-
-### Homepage
-
-![Local Library Homepage](screenshots/homepage.png)
-
-### Book Details
-
-![Book Details Page](screenshots/book-details.png)
-
-### E-Book Reader
-
-![E-Book Reader](screenshots/book-reader.png)
-
 ## 🎯 Project Objective
 
 The objective of this project is to demonstrate how cloud services can be integrated to build a simple, scalable and serverless digital library application.
 
 It demonstrates frontend-to-cloud communication, serverless backend processing, NoSQL database operations, object storage and secure temporary file access.
-
-## 👩‍💻 Contributors
-
-- Khyati Keswani
-- Jeegnasa Makwana
-- Leena Chavan
 
 ## 📌 Project Status
 
@@ -242,3 +220,4 @@ Academic Cloud Computing project.
 ---
 
 **Built with ❤️ using HTML, CSS, JavaScript and AWS.**
+## By - Jeegnasa Makwana
