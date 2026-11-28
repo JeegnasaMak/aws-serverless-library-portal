@@ -1,4 +1,4 @@
-# Environment and credentials
+# AWS credentials and environment variables
 .env
 .env.*
 !.env.example
@@ -7,15 +7,17 @@ credentials
 *.pem
 *.key
 
-# Python
+# Python temporary files
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 
-# Editor and operating system files
+# Editor files
 .vscode/
 .idea/
+
+# Operating system files
 .DS_Store
 Thumbs.db
 desktop.ini
